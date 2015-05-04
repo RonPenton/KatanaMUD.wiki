@@ -41,8 +41,14 @@ Items will have a second JSONContainer, called **JSONAttributes**. This will sto
 
 # Hiding
 
-When hidden in the game, items are assigned a "**HiddenTime**" value, stored as the current timestamp of the game. This value determines how long an item has been hidden for. The longer an item has been hidden, the harder it will be to find, up to a certain cap. 
+When hidden in the game, items are assigned a "**HiddenTime**" value, stored as the current timestamp of the game. This value determines how long an item has been hidden for. The longer an item has been hidden, the harder it will be to find, up to a certain cap. The rationale for this is that when an item gets hidden, oftentimes things will cover up the signs that it has been hidden. Dirt and sediment may cover the item, for example. Or grass may grow around it. Or any number of things can happen which cover the item up and make it harder to find.
 
 A person with 100 perception, attempting to find an item with a hidden timespan of 0 (meaning it was just hidden), in a room with 0 light, should have a success chance of 100%. 
 
 Similarly, with all the same stats, except a room light value of -201 should have a 0% chance of finding the item (because -201 light means you cannot see anything). 
+
+Because of the direct relationship that room lighting has upon perception, lighting will not be an independent variable in any searching operation. Instead, room lighting will be applied directly to the "calculated perception" value of a player. So the chance of finding an item on the ground will be something like:
+
+    chance = Player.CalculatedPerception - TimeCalculation(Min(TimeHidden, 1 month))
+
+The time calculation will be some formula (probably of the form [100 - (c/x)]) which will determine how hidden the item becomes over time. There will be a cap (probably 1 month), which will prevent items from becoming so difficult to find that they become lost to the game. 
